@@ -1,0 +1,87 @@
+scn SunwardQuestScript
+
+float fQuestDelayTime
+short iCurrentStage
+short iCurrentProtection
+short iLastStage
+short iLastProtection
+short iUpdate
+
+begin GameMode
+
+    set fQuestDelayTime to 0.1
+    set iCurrentStage to PCVampire
+    set iCurrentProtection to 0
+    set iUpdate to 0
+
+    if ( player.GetEquipped SunwardRing == 1 )
+        set iCurrentProtection to 1
+    endif
+
+    if ( player.GetEquipped SunwardAmulet == 1 )
+        set iCurrentProtection to 1
+    endif
+
+    if ( iCurrentStage != iLastStage )
+        set iUpdate to 1
+    endif
+
+    if ( iCurrentProtection != iLastProtection )
+        set iUpdate to 1
+    endif
+
+    if ( iUpdate == 1 )
+
+        if ( iCurrentStage > 0 )
+
+            player.RemoveSpell Vampirism25
+            player.RemoveSpell Vampirism50
+            player.RemoveSpell Vampirism75
+            player.RemoveSpell Vampirism100
+
+            player.RemoveSpell SunwardVampirism25
+            player.RemoveSpell SunwardVampirism50
+            player.RemoveSpell SunwardVampirism75
+            player.RemoveSpell SunwardVampirism100
+
+            if ( iCurrentProtection == 1 )
+
+                if ( iCurrentStage == 1 )
+                    player.AddSpell SunwardVampirism25
+                elseif ( iCurrentStage == 2 )
+                    player.AddSpell SunwardVampirism50
+                elseif ( iCurrentStage == 3 )
+                    player.AddSpell SunwardVampirism75
+                elseif ( iCurrentStage == 4 )
+                    player.AddSpell SunwardVampirism100
+                endif
+
+            else
+
+                if ( iCurrentStage == 1 )
+                    player.AddSpell Vampirism25
+                elseif ( iCurrentStage == 2 )
+                    player.AddSpell Vampirism50
+                elseif ( iCurrentStage == 3 )
+                    player.AddSpell Vampirism75
+                elseif ( iCurrentStage == 4 )
+                    player.AddSpell Vampirism100
+                endif
+
+            endif
+
+        else
+
+            player.RemoveSpell SunwardVampirism25
+            player.RemoveSpell SunwardVampirism50
+            player.RemoveSpell SunwardVampirism75
+            player.RemoveSpell SunwardVampirism100
+
+        endif
+
+        set iLastStage to iCurrentStage
+        set iLastProtection to iCurrentProtection
+
+    endif
+
+end
